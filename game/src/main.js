@@ -132,6 +132,26 @@
     state.replay.step = parseInt(e.target.value, 10); renderReplay();
   });
 
+  $('arena-to-replay').addEventListener('click', function () {
+    var log = state.arena.log;
+    $('replay-bot-a').value = log.botA;
+    $('replay-bot-b').value = log.botB;
+    $('replay-seed').value = log.seed;
+    loadReplay(state.arena.step);
+    showScreen('replay');
+  });
+  // A changed order in Version comparison opens that exact order in Replay
+  // (version Y vs the opponent, same seed, same leg and order).
+  $('compare-changed').addEventListener('click', function (e) {
+    var li = e.target.closest('.changed-order');
+    if (!li) return;
+    $('replay-bot-a').value = $('compare-y').value;
+    $('replay-bot-b').value = li.dataset.opp;
+    $('replay-seed').value = li.dataset.seed;
+    loadReplay((parseInt(li.dataset.leg, 10) - 1) * 30 + parseInt(li.dataset.index, 10));
+    showScreen('replay');
+  });
+
   /* ---------- leaderboard ---------- */
   function runLeague() {
     var result = league.roundRobin(bots.LEAGUE_BOT_IDS, seedOf($('league-seed')),

@@ -120,13 +120,19 @@
   function renderTimeline(el, log, stepIndex, onPick) {
     var steps = engine.duelSteps(log);
     var botA = bots.botById(log.botA), botB = bots.botById(log.botB);
-    el.innerHTML = '';
+    el.innerHTML = '<div class="timeline-legend">' +
+      '<span><i style="background:' + botA.color + '"></i>' + esc(botA.name) + ' won</span>' +
+      '<span><i style="background:' + botB.color + '"></i>' + esc(botB.name) + ' won</span>' +
+      '<span><i style="background:#47508a"></i>unfilled</span>' +
+      '<span class="timeline-legend-note">bar height = profit · leg 1 ⇄ leg 2 (seats swapped) · click a bar to jump</span>' +
+      '</div><div class="timeline-bars"></div>';
+    var barsEl = el.querySelector('.timeline-bars');
     steps.forEach(function (r, i) {
       if (i === 30) {
         var gap = document.createElement('div');
         gap.className = 'leg-gap'; gap.textContent = '⇄';
         gap.title = 'Leg 2 — seats swapped';
-        el.appendChild(gap);
+        barsEl.appendChild(gap);
       }
       var bar = document.createElement('div');
       bar.className = 'bar' + (i === stepIndex ? ' current' : '') + (r.leg === 2 ? ' leg2' : '');
@@ -136,7 +142,7 @@
       bar.title = 'Leg ' + r.leg + ' order ' + (r.index + 1) + ': ' +
         (r.winnerBotId ? bots.botById(r.winnerBotId).name + ' +' + r.profit : 'unfilled');
       bar.addEventListener('click', function () { onPick(i); });
-      el.appendChild(bar);
+      barsEl.appendChild(bar);
     });
   }
 

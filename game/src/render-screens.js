@@ -107,10 +107,12 @@
 
     var allChanged = cmp.perOpponent.flatMap(function (p) { return p.changed; })
       .sort(function (a, b) { return Math.abs(b.swing) - Math.abs(a.swing); });
-    changedEl.innerHTML = '<h3>🔀 Orders where the result changed (' + allChanged.length + ')</h3>' +
+    changedEl.innerHTML = '<h3>🔀 Orders where the result changed (' + allChanged.length + ') — biggest swings, click to replay</h3>' +
       (allChanged.length
-        ? '<ul class="changed-list">' + allChanged.slice(0, 9).map(function (c) {
-            return '<li><span class="swing ' + (c.swing >= 0 ? 'up' : 'down') + '">' +
+        ? '<ul class="changed-list">' + allChanged.slice(0, 6).map(function (c) {
+            return '<li class="changed-order" title="Open this order in Replay" data-seed="' + c.seed +
+              '" data-opp="' + c.opponentId + '" data-leg="' + c.leg + '" data-index="' + c.index +
+              '"><span class="swing ' + (c.swing >= 0 ? 'up' : 'down') + '">' +
               (c.swing > 0 ? '+' : '') + c.swing + '</span> · seed ' + c.seed + ' vs ' + esc(botName(c.opponentId)) +
               ', leg ' + c.leg + ' order ' + (c.index + 1) + ' (' + c.size + 'u, ceiling ' + c.ceiling + '): ' +
               esc(x.name) + ' bid ' + (c.xBid == null ? 'PASS' : c.xBid) + ' → ' + c.xOutcome + '; ' +
