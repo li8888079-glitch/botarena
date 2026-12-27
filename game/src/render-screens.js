@@ -67,9 +67,9 @@
     var ids = league.rows.map(function (r) { return r.botId; });
     matrixEl.innerHTML = '<h3>⚔️ Head-to-head (wins–draws–losses)</h3>' +
       '<table class="matrix"><tr><th></th>' +
-      ids.map(function (id) { return '<th>' + esc(botName(id).split(' ')[0]) + '</th>'; }).join('') + '</tr>' +
+      ids.map(function (id) { return '<th>' + esc(botName(id).replace('Zufall-fix','Zufall')) + '</th>'; }).join('') + '</tr>' +
       ids.map(function (a) {
-        return '<tr><th>' + botDot(a) + esc(botName(a).split(' ')[0]) + '</th>' +
+        return '<tr><th>' + botDot(a) + esc(botName(a).replace('Zufall-fix','Zufall')) + '</th>' +
           ids.map(function (b) {
             if (a === b) return '<td class="self">—</td>';
             var m = league.matrix[a][b];

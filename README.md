@@ -40,7 +40,7 @@ node tools/serve.mjs        # then open http://localhost:8080
    every order; the panel under the stage shows why each order was won or
    lost (validity, underbid, tie-break, unopposed). Seed and log hash are
    always on screen.
-3. **Leaderboard** — round-robin of all built-in bots (each pair, both
+3. **Leaderboard** — round-robin of all 8 built-in bots (each pair, both
    seat orders, several seeds) with wins/draws/losses, league points
    (3 per win, 1 per draw), average score and a head-to-head matrix.
 4. **Version comparison** — run version X and version Y against the same

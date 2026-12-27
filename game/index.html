@@ -122,12 +122,18 @@
            remaining capacity and the revealed history — never the
            opponent's hidden bid. It returns an integer bid, or
            <code>null</code> to pass.</p>
-        <pre class="code">// game/src/bots.js
+        <pre class="code">// game/src/bots.js — a bot is a function bid(state) -&gt; bid | null
+// state = {
+//   order: { index, size, cost, ceiling }, // this delivery order
+//   capacityLeft, score, ordersLeft,       // your own situation
+//   seat, leg, seed,                       // 1|2, 1|2, duel seed
+//   history: [revealed orders so far]      // past bids + winners
+// }
 {
   id: 'my-bot', name: 'MyBot',
   tagline: 'What it does',
   bid(state) {
-    const { order, capacityLeft, ordersLeft } = state;
+    const { order, capacityLeft } = state;
     if (capacityLeft &lt; order.size) return null; // pass
     // valid: order.cost &lt; bid &lt;= order.ceiling
     return order.cost + 2;

@@ -162,7 +162,7 @@ table.league th:first-child,table.league td:first-child{text-align:left}
 table.league th{color:var(--muted);font-size:12px;letter-spacing:1.2px}
 table.league tr.champion td{background:rgba(250,204,21,.09);font-weight:800}
 .bot-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
-table.matrix{width:100%;border-collapse:collapse;font-size:13.5px;text-align:center}
+table.matrix{width:100%;border-collapse:collapse;font-size:12.5px;text-align:center}
 table.matrix th,table.matrix td{padding:7px 4px;border-bottom:1px solid var(--line)}
 table.matrix th{color:var(--muted)}
 table.matrix td.self{color:var(--line)}

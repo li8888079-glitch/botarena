@@ -117,8 +117,8 @@
     for (var i = 0; i < BOTS.length; i++) if (BOTS[i].id === id) return BOTS[i];
     return BOTS[0];
   }
-  // The six headline bots used for the leaderboard round-robin.
-  var LEAGUE_BOT_IDS = ['sprint', 'marge', 'taktik-v2', 'zufall', 'sniper', 'ledger'];
+  // The leaderboard round-robin covers every built-in bot, versions included.
+  var LEAGUE_BOT_IDS = BOTS.map(function (b) { return b.id; });
 
   BA.bots = { BOTS: BOTS, botById: botById, LEAGUE_BOT_IDS: LEAGUE_BOT_IDS, clampBid: clampBid };
   if (typeof module !== 'undefined' && module.exports) module.exports = BA.bots;

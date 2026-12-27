@@ -59,18 +59,20 @@
     };
     var seatOfA = r.leg === 1 ? 1 : 2;
     var winnerBot = r.winnerBotId ? bots.botById(r.winnerBotId) : null;
-    var verdict = winnerBot
-      ? '<span style="color:' + winnerBot.color + '">' + esc(winnerBot.name) + '</span> takes it ' +
-        '<span class="profit">+' + r.profit + ' profit</span>'
-      : 'Nobody takes it — order unfilled';
+    var isFinal = stepIndex === steps.length - 1;
+    var verdict = isFinal
+      ? (log.winnerBotId
+          ? '🏆 <span style="color:' + bots.botById(log.winnerBotId).color + '">' +
+            esc(bots.botById(log.winnerBotId).name) + '</span> wins the duel ' +
+            log.totalA + '–' + log.totalB
+          : '🤝 Duel drawn ' + log.totalA + '–' + log.totalB)
+      : winnerBot
+        ? '<span style="color:' + winnerBot.color + '">' + esc(winnerBot.name) + '</span> takes it ' +
+          '<span class="profit">+' + r.profit + ' profit</span>'
+        : 'Nobody takes it — order unfilled';
     var units = '';
     for (var i = 0; i < r.size; i++) units += '📦';
-    var finalNote = '';
-    if (stepIndex === steps.length - 1) {
-      finalNote = log.winnerBotId
-        ? ' · 🏆 ' + esc(bots.botById(log.winnerBotId).name) + ' wins the duel ' + log.totalA + '–' + log.totalB
-        : ' · 🤝 Duel drawn ' + log.totalA + '–' + log.totalB;
-    }
+    var finalNote = isFinal ? ' · FINAL' : '';
     el.innerHTML = '<div class="stage">' +
       botCard(botA, seatOfA, bidOf(log.botA), r.winnerBotId === log.botA, totals.totalA, totals.capacityA) +
       '<div class="order-card">' +
