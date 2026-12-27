@@ -110,8 +110,8 @@
         '<p class="why-line">' + esc(r.why) + '</p>' +
         '<div class="leg-chips">' + legChips + '</div>' +
         '<div class="leg-banner">LEG ' + r.leg + ' OF 2 · ' +
-          (r.leg === 1 ? 'SEATS AS DRAWN' : 'SEATS SWAPPED') +
-          ' · SEED <strong>' + log.seed + '</strong> · LOG <strong>#' + log.hash + '</strong>' + finalNote + '</div>' +
+          (r.leg === 1 ? 'SEATS AS DRAWN' : 'SEATS SWAPPED') + finalNote + '</div>' +
+        '<div class="seed-hash">SEED ' + log.seed + ' · #' + log.hash + '</div>' +
       '</div>' +
       botCard(botB, seatOfA === 1 ? 2 : 1, bidOf(log.botB), r.winnerBotId === log.botB, totals.totalB, totals.capacityB, wonB, isTie) +
       '</div>';

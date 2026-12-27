@@ -171,8 +171,17 @@
   $('compare-run').addEventListener('click', runCompare);
 
   /* ---------- developer export / import ---------- */
+  /** Export the current duel as a full JSON log (seed, orders, bids, hash). */
+  function exportDuelLog() { return JSON.stringify(state.arena.log, null, 1); }
+  /** Import a duel log: rebuild it from seed + bots and verify its hash. */
+  function importDuelLog(jsonText) {
+    var log = JSON.parse(jsonText);
+    if (log.format !== 'botarena-duel/1') throw new Error('not a botarena-duel/1 log');
+    var rebuilt = engine.runDuel(log.seed, log.botA, log.botB);
+    return { log: log, hashVerified: rebuilt.hash === log.hash, rebuiltHash: rebuilt.hash };
+  }
   function refreshExport() {
-    if (state.arena.log) $('log-json').value = JSON.stringify(state.arena.log, null, 1);
+    if (state.arena.log) $('log-json').value = exportDuelLog();
   }
   $('export-download').addEventListener('click', function () {
     var blob = new Blob([$('log-json').value], { type: 'application/json' });
@@ -191,19 +200,18 @@
   });
   $('import-load').addEventListener('click', function () {
     try {
-      var log = JSON.parse($('log-json').value);
-      if (log.format !== 'botarena-duel/1') throw new Error('not a botarena-duel/1 log');
       // Rebuild from seed + bots and verify the hash: a tampered or
       // stale log is caught here, because determinism is the product.
-      var rebuilt = engine.runDuel(log.seed, log.botA, log.botB);
+      var imported = importDuelLog($('log-json').value);
+      var log = imported.log;
       $('replay-bot-a').value = log.botA;
       $('replay-bot-b').value = log.botB;
       $('replay-seed').value = log.seed;
       loadReplay(0);
       showScreen('replay');
-      $('dev-status').textContent = rebuilt.hash === log.hash
+      $('dev-status').textContent = imported.hashVerified
         ? 'Imported ✓ hash verified #' + log.hash
-        : 'Imported, but hash mismatch: log #' + log.hash + ' vs rebuilt #' + rebuilt.hash;
+        : 'Imported, but hash mismatch: log #' + log.hash + ' vs rebuilt #' + imported.rebuiltHash;
     } catch (err) {
       $('dev-status').textContent = 'Import failed: ' + err.message;
     }

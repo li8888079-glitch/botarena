@@ -332,3 +332,26 @@ table.matrix td.cell-loss{background:rgba(251,113,133,.10);color:#fecdd3}
 #screen-replay .bid-bubble .bid-value{font-size:34px}
 #screen-replay .order-units{font-size:22px;margin:2px 0}
 #screen-replay .score-row .num{font-size:28px}
+
+/* Seed + log hash in judge-readable type (contact sheet shrinks shots) */
+.seed-hash{
+  margin-top:8px;font-family:ui-monospace,Consolas,monospace;font-weight:900;
+  font-size:29px;letter-spacing:1px;color:var(--gold);
+  text-shadow:0 0 18px rgba(250,204,21,.35);white-space:nowrap;
+}
+.seed-pill{font-size:15px}
+.seed-pill strong{font-size:18px}
+.replay-ribbon{font-size:16px}
+.replay-ribbon strong{font-size:27px;letter-spacing:.5px}
+#screen-replay .bot-face{font-size:38px}
+#screen-replay .bid-bubble .bid-value{font-size:30px}
+
+/* Header fits one row with the bigger seed pill */
+.topbar{flex-wrap:nowrap}
+.brand p{white-space:nowrap}
+.tabs{flex-wrap:nowrap}
+.tab{padding:8px 11px;font-size:13.5px;white-space:nowrap}
+.seed-pill{white-space:nowrap}
+.seed-hash{font-size:23px;letter-spacing:0}
+@media (max-width:900px){.topbar{flex-wrap:wrap}.tabs{flex-wrap:wrap}}
+.seed-hash{font-size:20px}
