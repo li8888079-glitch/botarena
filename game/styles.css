@@ -309,3 +309,26 @@ main,header,footer{position:relative;z-index:1}
 button:focus-visible,select:focus-visible,input:focus-visible{
   outline:2px solid var(--cyan);outline-offset:2px;
 }
+
+/* ---- replay identity + matrix dominance ---- */
+.replay-ribbon{
+  display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-bottom:12px;
+  background:linear-gradient(90deg,rgba(250,204,21,.16),rgba(124,58,237,.16));
+  border:1px solid rgba(250,204,21,.45);border-radius:12px;padding:9px 16px;
+  font-size:14.5px;font-weight:800;color:#fde68a;
+  font-family:ui-monospace,Consolas,monospace;
+}
+.replay-ribbon strong{color:var(--gold)}
+.replay-final{margin-left:auto;color:#fff}
+.deciding-rule{font-size:24px;font-weight:900;margin:2px 0 10px;letter-spacing:.3px}
+.why table td,.why table th{padding:7px 10px}
+.why .explain{font-size:15px}
+table.matrix td.cell-win{background:rgba(74,222,128,.13);color:#bbf7d0;font-weight:800}
+table.matrix td.cell-loss{background:rgba(251,113,133,.10);color:#fecdd3}
+
+/* Replay stage slightly compacter so the why-panel fits the frame */
+#screen-replay .bot-face{font-size:44px}
+#screen-replay .bot-card{padding:12px 20px}
+#screen-replay .bid-bubble .bid-value{font-size:34px}
+#screen-replay .order-units{font-size:22px;margin:2px 0}
+#screen-replay .score-row .num{font-size:28px}

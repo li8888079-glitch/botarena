@@ -29,8 +29,23 @@
         '<td>' + (b.valid ? '<span class="ok">valid</span>' : '<span class="bad">invalid</span>') + '</td>' +
         '<td>' + outcome + '</td></tr>';
     }).join('');
-    el.innerHTML = '<h3>🔍 Why this order went the way it did — leg ' + r.leg +
-      ', order ' + (r.index + 1) + ' · seed ' + log.seed + ' · log #' + log.hash + '</h3>' +
+    // The one rule that decided this order, in big type: a replay exists
+    // to answer "why did I lose that one?" at a glance.
+    var tied = r.bids[0].valid && r.bids[1].valid && r.bids[0].bid === r.bids[1].bid;
+    var validCount = r.bids.filter(function (b) { return b.valid; }).length;
+    var deciding = tied
+      ? '⚖️ Tied bids — seat priority decides'
+      : validCount === 2 ? '⬇️ Lowest valid bid wins'
+      : validCount === 1 ? '☝️ Only one valid bid'
+      : '🚫 No valid bid — order unfilled';
+    var finalText = log.winnerBotId
+      ? esc(botName(log.winnerBotId)) + ' won the duel ' + log.totalA + '–' + log.totalB
+      : 'Duel drawn ' + log.totalA + '–' + log.totalB;
+    el.innerHTML =
+      '<div class="replay-ribbon"><span>⏪ REPLAY</span><span>seed <strong>' + log.seed +
+      '</strong></span><span>log <strong>#' + log.hash + '</strong></span>' +
+      '<span>step ' + (stepIndex + 1) + '/60</span><span class="replay-final">final: ' + finalText + '</span></div>' +
+      '<div class="deciding-rule">' + deciding + '</div>' +
       '<table><tr><th>BOT</th><th>SEAT</th><th>BID</th><th>VALID?</th><th>OUTCOME</th></tr>' + rows + '</table>' +
       '<p class="explain">' + esc(r.why) + ' Order: ' + r.size + ' units, cost ' + r.cost +
       ' (3/unit), ceiling ' + r.ceiling + '. A bid must be above cost and at or below the ceiling; ' +
@@ -73,7 +88,8 @@
           ids.map(function (b) {
             if (a === b) return '<td class="self">—</td>';
             var m = league.matrix[a][b];
-            return '<td>' + m.wins + '–' + m.draws + '–' + m.losses + '</td>';
+            var cls = m.wins > m.losses ? ' class="cell-win"' : m.wins < m.losses ? ' class="cell-loss"' : '';
+            return '<td' + cls + '>' + m.wins + '–' + m.draws + '–' + m.losses + '</td>';
           }).join('') + '</tr>';
       }).join('') + '</table>' +
       '<p class="matrix-note">Base seed ' + league.baseSeed + ' — every duel above replays from its seed in the Replay screen.</p>';

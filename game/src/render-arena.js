@@ -18,7 +18,7 @@
     });
   }
 
-  function botCard(bot, seat, bidInfo, isWinner, score, capacity, ordersWon) {
+  function botCard(bot, seat, bidInfo, isWinner, score, capacity, ordersWon, isTie) {
     var bidHtml, note = '';
     if (bidInfo.bid == null) {
       bidHtml = '<div class="bid-bubble pass"><span class="bid-label">SEALED BID</span>' +
@@ -28,7 +28,7 @@
       bidHtml = '<div class="bid-bubble' + (bidInfo.valid ? '' : ' invalid') + '">' +
         '<span class="bid-label">SEALED BID</span><span class="bid-value">' + bidInfo.bid + '</span></div>';
       if (!bidInfo.valid) note = '✗ invalid — ' + esc(bidInfo.reason);
-      else if (isWinner) note = '<span class="good">✓ lowest valid bid</span>';
+      else if (isWinner) note = '<span class="good">✓ ' + (isTie ? 'tied — seat priority' : 'lowest valid bid') + '</span>';
     }
     var capPct = Math.max(0, Math.round(capacity / rng.START_CAPACITY * 100));
     return '<div class="bot-card ' + (isWinner ? 'winner' : 'loser') + '" style="--bot-color:' + bot.color + '">' +
@@ -61,6 +61,7 @@
       return r.bids.filter(function (b) { return b.botId === botId; })[0];
     };
     var seatOfA = r.leg === 1 ? 1 : 2;
+    var isTie = r.bids[0].valid && r.bids[1].valid && r.bids[0].bid === r.bids[1].bid;
     var wonA = 0, wonB = 0;
     for (var k = 0; k <= stepIndex; k++) {
       if (steps[k].winnerBotId === log.botA) wonA++;
@@ -95,7 +96,7 @@
     for (var i = 0; i < r.size; i++) units += '📦';
     var finalNote = isFinal ? ' · FINAL' : '';
     el.innerHTML = '<div class="stage">' +
-      botCard(botA, seatOfA, bidOf(log.botA), r.winnerBotId === log.botA, totals.totalA, totals.capacityA, wonA) +
+      botCard(botA, seatOfA, bidOf(log.botA), r.winnerBotId === log.botA, totals.totalA, totals.capacityA, wonA, isTie) +
       '<div class="order-card">' +
         '<div class="order-kicker">DELIVERY ORDER ' + (r.index + 1) + ' / 30</div>' +
         '<div class="order-title">' + r.size + (r.size === 1 ? ' unit' : ' units') + '</div>' +
@@ -112,7 +113,7 @@
           (r.leg === 1 ? 'SEATS AS DRAWN' : 'SEATS SWAPPED') +
           ' · SEED <strong>' + log.seed + '</strong> · LOG <strong>#' + log.hash + '</strong>' + finalNote + '</div>' +
       '</div>' +
-      botCard(botB, seatOfA === 1 ? 2 : 1, bidOf(log.botB), r.winnerBotId === log.botB, totals.totalB, totals.capacityB, wonB) +
+      botCard(botB, seatOfA === 1 ? 2 : 1, bidOf(log.botB), r.winnerBotId === log.botB, totals.totalB, totals.capacityB, wonB, isTie) +
       '</div>';
   }
 
