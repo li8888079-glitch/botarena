@@ -18,7 +18,7 @@
     });
   }
 
-  function botCard(bot, seat, bidInfo, isWinner, score, capacity) {
+  function botCard(bot, seat, bidInfo, isWinner, score, capacity, ordersWon) {
     var bidHtml, note = '';
     if (bidInfo.bid == null) {
       bidHtml = '<div class="bid-bubble pass"><span class="bid-label">SEALED BID</span>' +
@@ -38,7 +38,10 @@
       '<div class="bot-name">' + esc(bot.name) + '</div>' +
       '<div class="bot-tagline">' + esc(bot.tagline) + '</div>' +
       bidHtml + '<div class="bid-note">' + note + '</div>' +
-      '<div class="score-row"><div><div class="num">' + score + '</div><div class="lbl">SCORE</div></div></div>' +
+      '<div class="score-row">' +
+        '<div><div class="num">' + score + '</div><div class="lbl">SCORE</div></div>' +
+        '<div><div class="num won-num">' + ordersWon + '</div><div class="lbl">ORDERS WON</div></div>' +
+      '</div>' +
       '<div class="capacity-bar"><div class="capacity-fill" style="width:' + capPct + '%"></div></div>' +
       '<div class="capacity-text">🔋 ' + capacity + ' / ' + rng.START_CAPACITY + ' capacity left</div>' +
       '</div>';
@@ -58,6 +61,24 @@
       return r.bids.filter(function (b) { return b.botId === botId; })[0];
     };
     var seatOfA = r.leg === 1 ? 1 : 2;
+    var wonA = 0, wonB = 0;
+    for (var k = 0; k <= stepIndex; k++) {
+      if (steps[k].winnerBotId === log.botA) wonA++;
+      if (steps[k].winnerBotId === log.botB) wonB++;
+    }
+    // Per-leg score so far (never peeks at orders not yet played).
+    var legScore = [{ a: 0, b: 0 }, { a: 0, b: 0 }];
+    for (var m = 0; m <= stepIndex; m++) {
+      var st = steps[m];
+      if (st.winnerBotId === log.botA) legScore[st.leg - 1].a += st.profit;
+      if (st.winnerBotId === log.botB) legScore[st.leg - 1].b += st.profit;
+    }
+    var legChips = [1, 2].map(function (legNo) {
+      if (legNo > r.leg) return '<span class="leg-chip pending">LEG 2 · seats swap ⇄</span>';
+      var cls = legNo === r.leg && stepIndex < legNo * 30 - 1 ? 'live' : 'done';
+      return '<span class="leg-chip ' + cls + '">LEG ' + legNo + ' · ' +
+        legScore[legNo - 1].a + '–' + legScore[legNo - 1].b + '</span>';
+    }).join('');
     var winnerBot = r.winnerBotId ? bots.botById(r.winnerBotId) : null;
     var isFinal = stepIndex === steps.length - 1;
     var verdict = isFinal
@@ -74,7 +95,7 @@
     for (var i = 0; i < r.size; i++) units += '📦';
     var finalNote = isFinal ? ' · FINAL' : '';
     el.innerHTML = '<div class="stage">' +
-      botCard(botA, seatOfA, bidOf(log.botA), r.winnerBotId === log.botA, totals.totalA, totals.capacityA) +
+      botCard(botA, seatOfA, bidOf(log.botA), r.winnerBotId === log.botA, totals.totalA, totals.capacityA, wonA) +
       '<div class="order-card">' +
         '<div class="order-kicker">DELIVERY ORDER ' + (r.index + 1) + ' / 30</div>' +
         '<div class="order-title">' + r.size + (r.size === 1 ? ' unit' : ' units') + '</div>' +
@@ -86,11 +107,12 @@
         '</div>' +
         '<div class="verdict">' + verdict + '</div>' +
         '<p class="why-line">' + esc(r.why) + '</p>' +
+        '<div class="leg-chips">' + legChips + '</div>' +
         '<div class="leg-banner">LEG ' + r.leg + ' OF 2 · ' +
           (r.leg === 1 ? 'SEATS AS DRAWN' : 'SEATS SWAPPED') +
           ' · SEED <strong>' + log.seed + '</strong> · LOG <strong>#' + log.hash + '</strong>' + finalNote + '</div>' +
       '</div>' +
-      botCard(botB, seatOfA === 1 ? 2 : 1, bidOf(log.botB), r.winnerBotId === log.botB, totals.totalB, totals.capacityB) +
+      botCard(botB, seatOfA === 1 ? 2 : 1, bidOf(log.botB), r.winnerBotId === log.botB, totals.totalB, totals.capacityB, wonB) +
       '</div>';
   }
 
